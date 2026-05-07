@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddy - Student Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 3D Particles Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Login Page -->
+    <div id="loginPage" class="auth-page">
+        <!-- 3D Background Elements -->
+        <div class="bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+        
+        <div class="auth-container">
+            <div class="auth-card-3d">
+                <div class="auth-header">
+                    <div class="logo-3d">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h1>StudyBuddy</h1>
+                    <p>Welcome back! Please login to continue.</p>
+                </div>
+                <form id="loginForm" class="auth-form-3d">
+                    <div class="form-group-3d">
+                        <div class="input-container">
+                            <input type="text" id="loginUsername" required>
+                            <label for="loginUsername" class="floating-label">Username / Email</label>
+                            <div class="input-glow"></div>
+                        </div>
+                    </div>
+                    <div class="form-group-3d">
+                        <div class="input-container">
+                            <input type="password" id="loginPassword" required>
+                            <label for="loginPassword" class="floating-label">Password</label>
+                            <div class="input-glow"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-btn-3d">
+                        <span class="btn-text">Login</span>
+                        <span class="btn-icon"><i class="fas fa-sign-in-alt"></i></span>
+                        <div class="btn-ripple"></div>
+                    </button>
+                    <div class="auth-error-3d" id="loginError"></div>
+                </form>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="showSignup" class="auth-link">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signupPage" class="auth-page" style="display: none;">
+        <!-- 3D Background Elements -->
+        <div class="bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+        
+        <div class="auth-container">
+            <div class="auth-card-3d">
+                <div class="auth-header">
+                    <div class="logo-3d">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h1>StudyBuddy</h1>
+                    <p>Create your account to start your productivity journey!</p>
+                </div>
+                <form id="signupForm" class="auth-form-3d">
+                    <div class="form-group-3d">
+                        <div class="input-container">
+                            <input type="text" id="signupUsername" required>
+                            <label for="signupUsername" class="floating-label">Username</label>
+                            <div class="input-glow"></div>
+                            <div class="input-validation">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="input-hint">Choose a unique username (3-20 characters)</div>
+                    </div>
+                    
+                    <div class="form-group-3d">
+                        <div class="input-container">
+                            <input type="email" id="signupEmail" required>
+                            <label for="signupEmail" class="floating-label">Email Address</label>
+                            <div class="input-glow"></div>
+                            <div class="input-validation">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="input-hint">We'll never share your email</div>
+                    </div>
+                    
+                    <div class="form-group-3d">
+                        <div class="input-container">
+                            <input type="password" id="signupPassword" required>
+                            <label for="signupPassword" class="floating-label">Password</label>
+                            <div class="input-glow"></div>
+                            <div class="input-validation">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                        </div>
+                        <div class="input-hint">Minimum 8 characters with letters & numbers</div>
+                        <div class="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill"></div>
+                            </div>
+                            <span class="strength-text">Password strength</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-3d">
+                        <div class="input-container">
+                            <input type="password" id="signupConfirmPassword" required>
+                            <label for="signupConfirmPassword" class="floating-label">Confirm Password</label>
+                            <div class="input-glow"></div>
+                            <div class="input-validation">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="input-hint">Re-enter your password to confirm</div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" id="signupBtn" class="auth-btn-3d">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-icon"><i class="fas fa-user-plus"></i></span>
+                        <div class="btn-ripple"></div>
+                    </button>
+                    
+                    <div class="auth-error-3d" id="signupError"></div>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="showLogin" class="auth-link">Login</a></p>
+                </div>
+                
+                <div class="auth-social">
+                    <p>Or sign up with</p>
+                    <div class="social-buttons">
+                        <button class="social-btn google-btn">
+                            <i class="fab fa-google"></i>
+                            Google
+                        </button>
+                        <button class="social-btn github-btn">
+                            <i class="fab fa-github"></i>
+                            GitHub
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container" id="appContainer" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>StudyBuddy</h1>
+                </div>
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="#" data-page="dashboard" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a></li>
+                        <li><a href="#" data-page="tasks" class="nav-link"><i class="fas fa-tasks"></i> Tasks</a></li>
+                        <li><a href="#" data-page="schedule" class="nav-link"><i class="fas fa-calendar-day"></i> Schedule</a></li>
+                        <li><a href="#" data-page="timetable" class="nav-link"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+                        <li><a href="#" data-page="progress" class="nav-link"><i class="fas fa-chart-line"></i> Progress</a></li>
+                        <li><a href="#" data-page="goals" class="nav-link"><i class="fas fa-bullseye"></i> Goals</a></li>
+                        <li><a href="#" data-page="analytics" class="nav-link"><i class="fas fa-chart-pie"></i> Analytics</a></li>
+                        <li><a href="#" data-page="pomodoro" class="nav-link"><i class="fas fa-clock"></i> Pomodoro</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="user-info" id="userInfo">
+                        <i class="fas fa-user"></i>
+                        <span id="currentUser">User</span>
+                    </button>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                    <button class="dark-mode-toggle" id="darkModeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <section id="dashboard" class="page active">
+                <div class="page-header">
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here's your productivity overview.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalTasks">0</h3>
+                            <p>Total Tasks</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completedTasks">0</h3>
+                            <p>Completed Tasks</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="studyHoursToday">0h</h3>
+                            <p>Study Hours Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="productivityPercent">0%</h3>
+                            <p>Productivity</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Motivational Quote</h3>
+                        <div class="quote-container">
+                            <p id="motivationalQuote">"The secret of getting ahead is getting started."</p>
+                            <span id="quoteAuthor">- Mark Twain</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Today's Tasks</h3>
+                        <div id="todayTasksList" class="task-list">
+                            <!-- Tasks will be populated here -->
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Study Streak</h3>
+                        <div class="streak-container">
+                            <div class="streak-fire">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="streak-info">
+                                <h2 id="studyStreak">0</h2>
+                                <p>Days Streak</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Smart Daily Schedule Page -->
+            <section id="schedule" class="page">
+                <div class="page-header">
+                    <h2>Smart Daily Schedule</h2>
+                    <p>Manage your daily study schedule with automatic task shifting</p>
+                </div>
+
+                <!-- Today's Schedule Section -->
+                <div class="schedule-container">
+                    <div class="schedule-header">
+                        <h3>📅 Today's Schedule</h3>
+                        <div class="schedule-date" id="currentScheduleDate"></div>
+                    </div>
+
+                    <!-- Add New Schedule Item -->
+                    <div class="add-schedule-form">
+                        <div class="form-row">
+                            <input type="text" id="scheduleTask" placeholder="Task name (e.g., Maths Practice)">
+                            <input type="time" id="scheduleTime" value="06:00">
+                            <button id="addScheduleBtn" class="btn-primary">
+                                <i class="fas fa-plus"></i> Add Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Today's Schedule List -->
+                    <div class="schedule-list" id="todayScheduleList">
+                        <!-- Schedule items will be populated here -->
+                    </div>
+
+                    <!-- Carried Forward Tasks Section -->
+                    <div class="carried-forward-section" id="carriedForwardSection" style="display: none;">
+                        <div class="section-header">
+                            <h3>📌 Carried Forward Tasks</h3>
+                            <span class="carried-badge">From previous day</span>
+                        </div>
+                        <div class="carried-list" id="carriedForwardList">
+                            <!-- Carried forward tasks will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Schedule Statistics -->
+                    <div class="schedule-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Tasks:</span>
+                            <span class="stat-value" id="totalScheduleTasks">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Completed:</span>
+                            <span class="stat-value completed" id="completedScheduleTasks">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Pending:</span>
+                            <span class="stat-value pending" id="pendingScheduleTasks">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Page -->
+            <section id="tasks" class="page">
+                <div class="page-header">
+                    <h2>Task Management</h2>
+                    <p>Organize and track your study tasks</p>
+                </div>
+
+                <div class="task-controls">
+                    <div class="task-form">
+                        <input type="text" id="taskInput" placeholder="Enter new task...">
+                        <select id="taskPriority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                        <input type="datetime-local" id="taskDeadline">
+                        <button id="addTaskBtn"><i class="fas fa-plus"></i> Add Task</button>
+                    </div>
+                    <div class="task-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="today">Today</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" id="taskSearch" placeholder="Search tasks...">
+                </div>
+
+                <div id="tasksList" class="tasks-container">
+                    <!-- Tasks will be populated here -->
+                </div>
+            </section>
+
+            <!-- Timetable Page -->
+            <section id="timetable" class="page">
+                <div class="page-header">
+                    <h2>Weekly Timetable</h2>
+                    <p>Plan your study schedule</p>
+                </div>
+
+                <div class="timetable-controls">
+                    <button id="saveTimetable"><i class="fas fa-save"></i> Save Timetable</button>
+                    <button id="clearTimetable"><i class="fas fa-trash"></i> Clear</button>
+                </div>
+
+                <div class="timetable-container">
+                    <table class="timetable-grid">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Monday</th>
+                                <th>Tuesday</th>
+                                <th>Wednesday</th>
+                                <th>Thursday</th>
+                                <th>Friday</th>
+                                <th>Saturday</th>
+                                <th>Sunday</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timetableBody">
+                            <!-- Timetable cells will be generated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Progress Page -->
+            <section id="progress" class="page">
+                <div class="page-header">
+                    <h2>Study Progress</h2>
+                    <p>Track your learning journey</p>
+                </div>
+
+                <div class="progress-controls">
+                    <div class="subject-input">
+                        <input type="text" id="subjectName" placeholder="Subject name">
+                        <input type="number" id="studyHours" placeholder="Study hours" min="0" step="0.5">
+                        <button id="addProgressBtn"><i class="fas fa-plus"></i> Add Progress</button>
+                    </div>
+                </div>
+
+                <div class="progress-grid">
+                    <div class="card">
+                        <h3>Daily Study Hours</h3>
+                        <canvas id="dailyChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3>Weekly Progress</h3>
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3>Subject Distribution</h3>
+                        <canvas id="subjectChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals Page -->
+            <section id="goals" class="page">
+                <div class="page-header">
+                    <h2>Goal Setting</h2>
+                    <p>Set and achieve your study goals</p>
+                </div>
+
+                <div class="goal-form">
+                    <div class="form-group">
+                        <label>Goal Description</label>
+                        <input type="text" id="goalInput" placeholder="Enter your goal description" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Goal Type</label>
+                        <select id="goalType">
+                            <option value="daily">Daily Study Hours</option>
+                            <option value="weekly">Weekly Study Hours</option>
+                            <option value="tasks">Daily Tasks</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Target Value</label>
+                        <input type="number" id="goalTarget" placeholder="Enter target" min="1">
+                    </div>
+                    <button id="setGoalBtn"><i class="fas fa-bullseye"></i> Set Goal</button>
+                </div>
+
+                <div class="goals-container">
+                    <div class="current-goals">
+                        <h3>Current Goals</h3>
+                        <div id="currentGoalsList">
+                            <!-- Goals will be populated here -->
+                        </div>
+                    </div>
+                    <div class="goal-progress">
+                        <h3>Goal Progress</h3>
+                        <div id="goalProgressBars">
+                            <!-- Progress bars will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Page -->
+            <section id="analytics" class="page">
+                <div class="page-header">
+                    <h2>Productivity Analytics</h2>
+                    <p>Analyze your study patterns</p>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="card">
+                        <h3>Task Completion Rate</h3>
+                        <div class="progress-circle">
+                            <span id="completionRate">0%</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Study Consistency</h3>
+                        <div class="progress-circle">
+                            <span id="consistencyRate">0%</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Productivity Score</h3>
+                        <div class="progress-circle">
+                            <span id="productivityScore">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-suggestions">
+                    <h3>AI Suggestions</h3>
+                    <div id="suggestionsList">
+                        <!-- AI suggestions will be populated here -->
+                    </div>
+                </div>
+
+                <div class="analytics-charts">
+                    <div class="card">
+                        <h3>Weekly Trend</h3>
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pomodoro Page -->
+            <section id="pomodoro" class="page">
+                <div class="page-header">
+                    <h2>Pomodoro Timer</h2>
+                    <p>Focus with time management technique</p>
+                </div>
+
+                <div class="pomodoro-container">
+                    <div class="timer-display">
+                        <div class="timer-circle">
+                            <span id="timerDisplay">25:00</span>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="startTimer"><i class="fas fa-play"></i> Start</button>
+                        <button id="pauseTimer"><i class="fas fa-pause"></i> Pause</button>
+                        <button id="resetTimer"><i class="fas fa-redo"></i> Reset</button>
+                    </div>
+                    <div class="pomodoro-stats">
+                        <div class="stat">
+                            <h4 id="sessionsCompleted">0</h4>
+                            <p>Sessions Completed</p>
+                        </div>
+                        <div class="stat">
+                            <h4 id="totalFocusTime">0h</h4>
+                            <p>Total Focus Time</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container">
+        <!-- Notifications will be dynamically added here -->
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Daily Summary</h3>
+            <div id="dailySummaryContent">
+                <!-- Daily summary will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
